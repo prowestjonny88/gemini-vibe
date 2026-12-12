@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "LivingPoster",
+  "description": "Your design. Infinite variations. AI-powered design-to-template compiler that turns flattened posters into editable layered templates.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
