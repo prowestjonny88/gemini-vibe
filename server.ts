@@ -28,7 +28,7 @@ function checkRateLimit(ip: string): string | null {
   const now = Date.now();
   const recent = (requestHistoryByIp.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
-    return 'Rate limit reached for AI reconstruction. Please wait a few minutes or explore the sample templates.';
+    return 'Rate limit reached for AI reconstruction. Please wait a few minutes or open a reconstructed example.';
   }
   recent.push(now);
   requestHistoryByIp.set(ip, recent);
@@ -119,6 +119,11 @@ app.post('/api/reconstruct', async (req: Request, res: Response) => {
 });
 
 async function startServer() {
+  const publicDir = path.resolve(__dirname, 'public');
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+  }
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

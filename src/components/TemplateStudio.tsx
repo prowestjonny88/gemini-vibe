@@ -51,7 +51,7 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
   const svgHostRef = useRef<HTMLDivElement | null>(null);
   const svgElementRef = useRef<SVGSVGElement | null>(null);
 
-  const isSvgMode = template.mode === 'native-svg' || template.mode === 'sample';
+  const isSvgMode = template.mode === 'native-svg';
 
   // Reset state whenever template changes
   useEffect(() => {
@@ -254,13 +254,10 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
   };
 
   const modeLabel =
-    template.mode === 'sample'
-      ? 'Sample Template'
-      : template.mode === 'native-svg'
-        ? 'Native Layered SVG'
-        : 'Basic Template Mode';
+    template.mode === 'native-svg' ? 'Native SVG' : 'Basic Template';
 
-  const originLabel = template.source === 'sample' ? 'Demo Asset' : 'Uploaded Design';
+  const originLabel =
+    template.source === 'example' ? 'Real Example' : 'Uploaded Design';
   const activeField = fields.find((f) => f.id === activeFieldId) ?? null;
 
   return (
@@ -273,9 +270,7 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
               className={`font-semibold ${
                 template.mode === 'basic-template'
                   ? 'text-[#B45309]'
-                  : template.mode === 'sample'
-                    ? 'text-[#1D4ED8]'
-                    : 'text-[#15803D]'
+                  : 'text-[#15803D]'
               }`}
             >
               {modeLabel}
@@ -616,7 +611,8 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
                 No editable text nodes detected
               </p>
               <p className="text-xs text-[#66645E]">
-                Try uploading a poster with clearer typography or explore one of the sample templates.
+                Try uploading a poster with clearer typography or inspect one of the reconstructed
+                examples from the homepage.
               </p>
             </div>
           ) : (

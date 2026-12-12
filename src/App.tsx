@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { ReconstructionScreen } from './components/ReconstructionScreen';
 import { TemplateStudio } from './components/TemplateStudio';
 import { UploadScreen } from './components/UploadScreen';
 import type {
   CompiledTemplate,
+  RealExampleManifestEntry,
   ReconstructionProgressEvent,
   ReconstructionStage,
 } from './types/template';
@@ -13,6 +14,8 @@ type AppState = 'upload' | 'reconstructing' | 'studio';
 
 export default function App() {
   const [view, setView] = useState<AppState>('upload');
+  const [examples, setExamples] = useState<RealExampleManifestEntry[]>([]);
+  const [loadingExampleId, setLoadingExampleId] = useState<string | null>(null);
   const [uploadDataUrl, setUploadDataUrl] = useState<string>('');
   const [uploadFilename, setUploadFilename] = useState<string>('');
   const [stage, setStage] = useState<ReconstructionStage>('reading');
@@ -24,6 +27,23 @@ export default function App() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/examples/manifest.json')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data)) {
+          setExamples(data as RealExampleManifestEntry[]);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setExamples([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const startReconstruction = async (dataUrl: string, filename: string) => {
     abortControllerRef.current?.abort();
@@ -124,13 +144,41 @@ export default function App() {
     setView('upload');
   };
 
-  const handleSelectSample = (sample: CompiledTemplate) => {
+  const handleSelectExample = async (example: RealExampleManifestEntry) => {
     abortControllerRef.current?.abort();
-    setCompiledTemplate({
-      ...sample,
-      fields: sample.fields.map((f) => ({ ...f })),
-    });
-    setView('studio');
+    setLoadingExampleId(example.id);
+    try {
+      let sanitizedSvg: string | null = null;
+      if (example.svgUrl) {
+        const res = await fetch(example.svgUrl);
+        if (!res.ok) throw new Error('Could not load example SVG.');
+        sanitizedSvg = await res.text();
+      }
+
+      const loaded: CompiledTemplate = {
+        id: example.id,
+        mode: example.mode,
+        source: 'example',
+        templateName: example.templateName,
+        dimensions: example.dimensions,
+        originalImageDataUrl: example.originalImageUrl,
+        sanitizedSvg,
+        cleanPlateDataUrl: example.cleanPlateUrl,
+        fallbackStrategy: example.fallbackStrategy,
+        fields: example.fields.map((f) => ({ ...f })),
+        unmappedTextNodes: example.unmappedTextNodes,
+        fixedIdentityElements: example.fixedIdentityElements,
+        warnings: example.warnings,
+        reconstructedAt: example.reconstructedAt,
+      };
+      setCompiledTemplate(loaded);
+      setView('studio');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch {
+      // Keep user on landing page if fetch fails
+    } finally {
+      setLoadingExampleId(null);
+    }
   };
 
   const handleNavigateHome = () => {
@@ -154,15 +202,18 @@ export default function App() {
     <div className="min-h-screen bg-[#F7F6F2] text-[#141413]">
       <Header
         activeView={view}
+        hasExamples={examples.length > 0}
         onNavigateHome={handleNavigateHome}
         onTriggerUpload={handleTriggerUpload}
       />
 
       {view === 'upload' && (
         <UploadScreen
+          examples={examples}
+          loadingExampleId={loadingExampleId}
           fileInputRef={fileInputRef}
           onFileSelected={startReconstruction}
-          onSelectSample={handleSelectSample}
+          onSelectExample={handleSelectExample}
         />
       )}
 

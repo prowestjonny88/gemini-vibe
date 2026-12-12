@@ -1,0 +1,272 @@
+[
+  {
+    "id": "example-artisan-coffee-promo",
+    "slug": "artisan-coffee-promo",
+    "mode": "native-svg",
+    "source": "example",
+    "templateName": "Minimalist Seasonal Coffee Menu Poster",
+    "dimensions": {
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4"
+    },
+    "originalImageUrl": "/examples/artisan-coffee-promo-original.jpg",
+    "svgUrl": "/examples/artisan-coffee-promo.svg",
+    "cleanPlateUrl": null,
+    "fields": [
+      {
+        "id": "category_header",
+        "label": "Category Header",
+        "semanticRole": "headline",
+        "originalValue": "SEASONAL POUR-OVER",
+        "currentValue": "SEASONAL POUR-OVER",
+        "nodeIds": [
+          "lp-text-01"
+        ],
+        "confidence": "high",
+        "bbox": [
+          91,
+          185,
+          124,
+          815
+        ],
+        "style": {
+          "color": "#2D221B",
+          "bgColor": "#F6F1E7",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "product_name",
+        "label": "Product Name",
+        "semanticRole": "product_title",
+        "originalValue": "Yuzu Espresso Tonic",
+        "currentValue": "Yuzu Espresso Tonic",
+        "nodeIds": [
+          "lp-text-02"
+        ],
+        "confidence": "high",
+        "bbox": [
+          674,
+          148,
+          733,
+          848
+        ],
+        "style": {
+          "color": "#2D221B",
+          "bgColor": "#F6F1E7",
+          "align": "center",
+          "fontWeight": "bold",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "price",
+        "label": "Price",
+        "semanticRole": "price",
+        "originalValue": "RM 16.00",
+        "currentValue": "RM 16.00",
+        "nodeIds": [
+          "lp-text-03"
+        ],
+        "confidence": "high",
+        "bbox": [
+          753,
+          390,
+          786,
+          610
+        ],
+        "style": {
+          "color": "#2D221B",
+          "bgColor": "#F6F1E7",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "schedule_hours",
+        "label": "Hours & Roastery Location",
+        "semanticRole": "date_time",
+        "originalValue": "Fri – Sun · 9:00 AM – 6:00 PM\nKissa Roastery · Lebuh Beach, Penang",
+        "currentValue": "Fri – Sun · 9:00 AM – 6:00 PM\nKissa Roastery · Lebuh Beach, Penang",
+        "nodeIds": [
+          "lp-text-04"
+        ],
+        "confidence": "high",
+        "bbox": [
+          870,
+          278,
+          894,
+          722
+        ],
+        "style": {
+          "color": "#2D221B",
+          "bgColor": "#F6F1E7",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      }
+    ],
+    "unmappedTextNodes": [],
+    "fixedIdentityElements": [
+      "Warm cream textured paper background (#F6F1E7)",
+      "Vintage hand-drawn iced citrus coffee glass illustration",
+      "Centered tapered horizontal divider line",
+      "Dark espresso brown ink palette (#2D221B)",
+      "Minimalist centered vertical layout"
+    ],
+    "warnings": [],
+    "reconstructedAt": "2026-12-12T08:12:28.632Z"
+  },
+  {
+    "id": "example-architecture-exhibition",
+    "slug": "architecture-exhibition",
+    "mode": "native-svg",
+    "source": "example",
+    "templateName": "Architectural Art Exhibition Poster",
+    "dimensions": {
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4"
+    },
+    "originalImageUrl": "/examples/architecture-exhibition-original.jpg",
+    "svgUrl": "/examples/architecture-exhibition.svg",
+    "cleanPlateUrl": null,
+    "fields": [
+      {
+        "id": "eyebrow_subtitle",
+        "label": "Exhibition Season Subtitle",
+        "semanticRole": "subtitle",
+        "originalValue": "AUTUMN RETROSPECTIVE",
+        "currentValue": "AUTUMN RETROSPECTIVE",
+        "nodeIds": [
+          "lp-text-02"
+        ],
+        "confidence": "high",
+        "bbox": [
+          61,
+          276,
+          82,
+          723
+        ],
+        "style": {
+          "color": "#C8A97E",
+          "bgColor": "#1E2124",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "main_headline",
+        "label": "Exhibition Title",
+        "semanticRole": "headline",
+        "originalValue": "Form & Daylight",
+        "currentValue": "Form & Daylight",
+        "nodeIds": [
+          "lp-text-01"
+        ],
+        "confidence": "high",
+        "bbox": [
+          103,
+          120,
+          179,
+          880
+        ],
+        "style": {
+          "color": "#F5F5F5",
+          "bgColor": "#1E2124",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "event_dates",
+        "label": "Exhibition Dates",
+        "semanticRole": "date",
+        "originalValue": "14 NOV – 20 DEC 2026",
+        "currentValue": "14 NOV – 20 DEC 2026",
+        "nodeIds": [
+          "lp-text-03"
+        ],
+        "confidence": "high",
+        "bbox": [
+          852,
+          270,
+          880,
+          730
+        ],
+        "style": {
+          "color": "#F5F5F5",
+          "bgColor": "#1E2124",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "event_venue",
+        "label": "Exhibition Venue",
+        "semanticRole": "venue",
+        "originalValue": "Hin Bus Depot Gallery, George Town",
+        "currentValue": "Hin Bus Depot Gallery, George Town",
+        "nodeIds": [
+          "lp-text-04"
+        ],
+        "confidence": "high",
+        "bbox": [
+          891,
+          250,
+          916,
+          748
+        ],
+        "style": {
+          "color": "#C8A97E",
+          "bgColor": "#1E2124",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      },
+      {
+        "id": "admission_info",
+        "label": "Opening Hours and Admission",
+        "semanticRole": "details",
+        "originalValue": "Open Daily · Free Admission",
+        "currentValue": "Open Daily · Free Admission",
+        "nodeIds": [
+          "lp-text-05"
+        ],
+        "confidence": "high",
+        "bbox": [
+          921,
+          346,
+          942,
+          653
+        ],
+        "style": {
+          "color": "#F5F5F5",
+          "bgColor": "#1E2124",
+          "align": "center",
+          "fontWeight": "normal",
+          "fontStyleHint": "sans"
+        }
+      }
+    ],
+    "unmappedTextNodes": [],
+    "fixedIdentityElements": [
+      "Dark charcoal matte background (#1E2124)",
+      "Warm muted gold accent color (#C8A97E)",
+      "Centered vertical architectural concrete arch photograph",
+      "Thin horizontal gold divider line above footer details",
+      "Minimalist centered symmetrical typography layout"
+    ],
+    "warnings": [],
+    "reconstructedAt": "2026-12-12T08:13:24.037Z"
+  }
+]

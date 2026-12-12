@@ -1,4 +1,4 @@
-export type ReconstructionMode = 'native-svg' | 'basic-template' | 'sample';
+export type ReconstructionMode = 'native-svg' | 'basic-template';
 
 export type ReconstructionStage =
   | 'reading'
@@ -38,7 +38,7 @@ export interface UnmappedTextNode {
 export interface CompiledTemplate {
   id: string;
   mode: ReconstructionMode;
-  source: 'upload' | 'sample';
+  source: 'upload' | 'example';
   templateName: string;
   dimensions: {
     width: number;
@@ -46,11 +46,33 @@ export interface CompiledTemplate {
     aspectRatio: string;
   };
   originalImageDataUrl: string;
-  /** Present when mode is 'native-svg' or 'sample' */
+  /** Present when mode is 'native-svg' */
   sanitizedSvg: string | null;
   /** Present when mode is 'basic-template' and Gemini image-edit clean plate succeeded */
   cleanPlateDataUrl: string | null;
   /** Strategy used for Basic Template Mode text removal */
+  fallbackStrategy?: 'gemini-inpaint' | 'local-canvas-patch';
+  fields: TemplateField[];
+  unmappedTextNodes: UnmappedTextNode[];
+  fixedIdentityElements: string[];
+  warnings: string[];
+  reconstructedAt: string;
+}
+
+export interface RealExampleManifestEntry {
+  id: string;
+  slug: string;
+  mode: ReconstructionMode;
+  source: 'example';
+  templateName: string;
+  dimensions: {
+    width: number;
+    height: number;
+    aspectRatio: string;
+  };
+  originalImageUrl: string;
+  svgUrl: string | null;
+  cleanPlateUrl: string | null;
   fallbackStrategy?: 'gemini-inpaint' | 'local-canvas-patch';
   fields: TemplateField[];
   unmappedTextNodes: UnmappedTextNode[];
